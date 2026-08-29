@@ -1,0 +1,13 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Intent",
+  "version": "0.2.0",
+  "identifier": "com.intent.journal",
+  "build": { "beforeDevCommand": "npm run dev", "devUrl": "http://localhost:1420", "beforeBuildCommand": "npm run build", "frontendDist": "../dist" },
+  "app": { "windows": [{ "title": "Intent", "width": 1100, "height": 760, "minWidth": 760, "minHeight": 600 }] },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "android": { "minSdkVersion": 24, "versionCode": 2000000 }
+  }
+}
