@@ -1,1 +1,30 @@
 .insight-grid strong small{display:none}
+
+/* Heatmap tiles must never inherit the page empty-state spacing. */
+.heatmap-grid > i, .heatmap-legend > i {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  flex: none;
+  border-style: solid;
+}
+.heatmap-legend > i { width: 11px; height: 11px; }
+.heatmap-legend { margin-top: 14px; }
+.heatmap-card { min-width: 0; }
+.heatmap-weekdays { flex: 0 0 28px; }
+/* Open the scroller at the newest week. Keep dates in chronological order. */
+.heatmap-wrap { direction: rtl; }
+.heatmap-grid { order: -1; }
+.heatmap-grid, .heatmap-weekdays { direction: ltr; }
+@media (max-width: 480px) {
+  .heatmap-legend small { width: 100%; margin-bottom: 3px; }
+  .heatmap-title h2 { font-size: 18px; }
+}
+.heatmap-wrap { background-color: inherit; }
+.heatmap-weekdays {
+  position: sticky;
+  left: 0;
+  background-color: inherit;
+  z-index: 1;
+  align-items: center;
+}
