@@ -1,10 +1,10 @@
 # IntentWise accounts
 
 The live origin is https://intent-wise-silk.vercel.app. Google sign-in uses
-Firebase Authentication. Only this origin and the explicit local emulator
-mode turn on cloud features. Preview deployments can run locally without
-accessing the production database. The Firebase Web settings identify a
-public browser client. Never include admin or OAuth credentials in this repo.
+Firebase Authentication. Production sync runs on the live origin and in
+the signed Android app. Preview websites stay local. Firebase web settings
+and the Google web OAuth client ID are public client identifiers. Never add
+admin credentials, OAuth client secrets or signing keys to this repository.
 
 ## Data ownership
 
@@ -26,13 +26,38 @@ public browser client. Never include admin or OAuth credentials in this repo.
   Monitor database usage before a broad launch. Offline changes can queue in
   an open session. Cold browser starts still need internet access.
 
-## Android preview
+## Android sign-in
 
-Install v0.2 over v0.1 using the same signing key. Export data to a private
-file, tap **Open online**, sign in, then open the account menu and choose
-**Import file**. Check the counts before confirming. Keep using the browser
-or install that site from Chrome for future cloud edits. The WebView remains
-an independent offline journal and never handles Google credentials.
+Install v0.3 over v0.1 or v0.2 without uninstalling. Tap the account icon,
+choose **Sign in with Google** and select the same account used on the
+website. If you have phone-only entries, check the counts and choose
+**Copy to my account**. The browser's local journal remains separate until
+you copy it from the website, too. Both devices use one Firebase UID.
+
+The APK bundles the React interface and preserves its original appassets
+origin. Android Credential Manager displays the account chooser. It returns
+a Google ID token to the local main frame via an origin-restricted AndroidX
+message channel. Firebase Auth exchanges it for a persisted session without
+embedding a Google login page. Sign-out clears the Firebase session on that
+device and requests credential state clearing. The Android build requires
+a recent System WebView, Google Play services and internet access to sign in.
+Its database connection uses secure WebSockets.
+
+### Rebuild
+
+Use JDK 17, Gradle 8.11.1, Android SDK platform 35 and build tools 35.0.0.
+Install frontend dependencies in the repo root. Provide JAVA_HOME,
+ANDROID_HOME, PREVIEW_KEY (absolute keystore path), PREVIEW_PASSWORD
+(through a secret manager) and APK (absolute output path). Then run
+`bash android-preview/build.sh`. Use the original signing key to update an
+installed app. A Vercel deployment does not replace packaged Android assets.
+
+The Firebase project must have Google enabled and an Android registration
+with the exact application ID and signing certificate SHA-1. The public web
+client in `android-preview/res/values/strings.xml` must match the type 3
+client in that project's Android configuration. For Play App Signing,
+register the Play signing certificate as well. Changing the application ID
+creates a separate installation and requires a new Firebase registration.
 
 ## Local verification
 
@@ -52,6 +77,7 @@ npm run check
 node --experimental-strip-types --test tests/*.mjs
 # Optional, with Playwright available in your Node environment
 node tests/devices.cjs
+node tests/android.cjs   # mock native account chooser, real local Firebase emulators
 ```
 
 GitHub pushes deploy the frontend via Vercel. Changes to database rules

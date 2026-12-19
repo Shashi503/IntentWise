@@ -3,13 +3,13 @@ import { decodeJournal, limit, snapshot, switchJournal } from "./journal";
 import type { Transport } from "./journal";
 import { mergeStates } from "./syncModel";
 
-const testing = import.meta.env.DEV && import.meta.env.MODE === "emulator" && location.hostname === "127.0.0.1";
+import { android, clearGoogle, googleToken, testing } from "./android";
+
 const config = testing ? {
   projectId: "demo-intentwise", apiKey: "demo-key", appId: "demo-intentwise",
   authDomain: "demo-intentwise.firebaseapp.com", databaseURL: "https://demo-intentwise-default-rtdb.firebaseio.com",
 } : production;
-export const preview = location.hostname === "appassets.androidplatform.net";
-export const cloudEnabled = !preview && !!config && (testing || location.origin === "https://intent-wise-silk.vercel.app");
+export const cloudEnabled = !!config && (android || testing || location.origin === "https://intent-wise-silk.vercel.app");
 
 type Controls = { login: () => Promise<void>; logout: () => Promise<void> };
 let controls: Controls | undefined;
@@ -29,7 +29,12 @@ export async function startCloud() {
     import("firebase/app"), import("firebase/auth"), import("firebase/database"),
   ]);
   const app = initializeApp(config);
-  const auth = authSDK.getAuth(app);
+  // Native Android never needs the hosted browser OAuth iframe.
+  const auth = android ? authSDK.initializeAuth(app, {
+    persistence: [authSDK.indexedDBLocalPersistence, authSDK.browserLocalPersistence],
+  }) : authSDK.getAuth(app);
+  // A web long-poll fallback would need remote scripts in the packaged page.
+  if (android) dbSDK.forceWebSockets();
   const db = dbSDK.getDatabase(app);
   if (testing) {
     authSDK.connectAuthEmulator(auth, "http://127.0.0.1:9099", { disableWarnings: true });
@@ -38,10 +43,18 @@ export async function startCloud() {
   const provider = new authSDK.GoogleAuthProvider();
   provider.setCustomParameters({ prompt: "select_account" });
   controls = {
-    async login() { await authSDK.signInWithPopup(auth, provider); },
+    async login() {
+      if (android) {
+        const credential = authSDK.GoogleAuthProvider.credential(await googleToken());
+        await authSDK.signInWithCredential(auth, credential);
+      } else {
+        await authSDK.signInWithPopup(auth, provider);
+      }
+    },
     async logout() {
       const current = snapshot();
       await authSDK.signOut(auth);
+      if (android) clearGoogle();
       if (current.account && current.status === "Synced") {
         localStorage.removeItem('intentwise:v1:' + current.account.project + ':' + current.account.uid);
       }

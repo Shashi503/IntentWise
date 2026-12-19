@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { CircleUserRound, CheckCircle2, CloudOff, CloudUpload, Download, Upload, X } from "lucide-react";
+import { android, packaged, exportBackup } from "./lib/android";
 import { cloudEnabled, login, logout } from "./lib/cloud";
 import { data, importJournal, limit, localJournal, missingLocalEntries, snapshot, subscribe } from "./lib/journal";
 import { emptyState, importData, readData } from "./lib/syncModel";
@@ -11,7 +12,9 @@ function summary(value: AppData) {
     + " · " + value.categories.length + (value.categories.length === 1 ? " category" : " categories");
 }
 function download() {
-  const blob = new Blob([JSON.stringify({ format: "intentwise-1", ...data() })], { type: "application/json" });
+  const json = JSON.stringify({ format: "intentwise-1", ...data() });
+  if (android) return exportBackup(json);
+  const blob = new Blob([json], { type: "application/json" });
   const link = document.createElement("a");
   link.href = URL.createObjectURL(blob);
   link.download = "intentwise-" + new Date().toISOString().slice(0, 10) + ".json";
@@ -61,7 +64,9 @@ export default function Account({ unavailable }: { unavailable: boolean }) {
     } catch (error) {
       sessionStorage.removeItem("intentwise:signing-in");
       const code = (error as { code?: string }).code;
-      setMessage(code === "auth/popup-blocked" ? "Allow pop-ups for IntentWise and try again."
+      setMessage(code === "android/no-account" ? "Add a Google account in your phone’s settings and try again."
+        : code === "android/unavailable" ? "Check your connection and update Google Play services, then try again."
+        : code === "auth/popup-blocked" ? "Allow pop-ups for IntentWise and try again."
         : code === "auth/popup-closed-by-user" ? "Sign-in cancelled. Your local journal is unchanged."
         : "Couldn’t connect to Google. Check your connection and try again.");
     } finally { setPending(false); }
@@ -102,7 +107,7 @@ export default function Account({ unavailable }: { unavailable: boolean }) {
           status === "Storage full" ? " · The last change couldn’t be saved. Export a backup." : ""}</p>
         {problem && <button onClick={() => location.reload()}>Retry connection</button>}
         {guest && missingLocalEntries(guest) && <section>
-          <strong>Local journal on this browser</strong>
+          <strong>Local journal on this {android ? "phone" : "browser"}</strong>
           <p>{summary(guest)}</p>
           <p>Copy missing entries into this account? A separate local copy stays here after sign-out.</p>
           <button disabled={!canImport} onClick={() => copy(guest)}>Copy to my account</button>
@@ -112,19 +117,20 @@ export default function Account({ unavailable }: { unavailable: boolean }) {
           <p>Sync your time blocks, reflections and board across devices. You choose whether to copy existing entries.</p>
           <button className="connect" disabled={pending} onClick={authenticate}>{pending ? "Connecting…" : "Sign in with Google"}</button>
         </>}
+        {packaged && !android && <p>Update Android System WebView in Google Play, then reopen IntentWise to enable sign-in.</p>}
         {unavailable && <p>Account services couldn’t load. Reload to try again.</p>}
-        <p>Your local journal stays in this browser.</p>
+        <p>Your local journal stays {packaged ? "on this phone" : "in this browser"}.</p>
       </>}
       <section>
         <strong>Journal backup</strong>
         <p>JSON files contain personal entries in plain text. Keep them private.</p>
         <div className="file-actions">
-          <button onClick={download}><Download size={15}/> Export</button>
+          <button disabled={packaged && !android} onClick={download}><Download size={15}/> Export</button>
           <button disabled={!canImport} onClick={() => file.current?.click()}><Upload size={15}/> Import file</button>
         </div>
         <input ref={file} hidden type="file" accept=".json,application/json" onChange={e => { void choose(e.target.files?.[0]); e.target.value = ""; }}/>
         {backup && <>
-          <p>{summary(backup)}</p><p>Add missing records to {account?.email ?? "this browser"}? Existing records will be kept.</p>
+          <p>{summary(backup)}</p><p>Add missing records to {account?.email ?? (android ? "this phone" : "this browser")}? Existing records will be kept.</p>
           <button disabled={!canImport} onClick={() => copy(backup)}>Confirm import</button>
         </>}
       </section>

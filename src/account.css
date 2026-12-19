@@ -42,3 +42,4 @@
   .top-nav .brand span { display: none; }
 }
 .account-dialog input[hidden] { display: none; }
+.journal-start { min-height: 100vh; display: grid; place-items: center; color: #314e41; font: 600 20px Georgia, serif; }
