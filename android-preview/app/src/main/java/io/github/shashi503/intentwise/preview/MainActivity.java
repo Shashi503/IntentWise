@@ -79,6 +79,14 @@ public class MainActivity extends Activity {
         });
         web.setWebViewClient(new WebViewClient() {
             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                String destination = request.getUrl().toString();
+                if (request.hasGesture() && request.isForMainFrame()
+                        && ("https://intent-wise-silk.vercel.app/privacy.html".equals(destination)
+                            || "https://intent-wise-silk.vercel.app/delete-account.html".equals(destination))) {
+                    try { startActivity(new Intent(Intent.ACTION_VIEW, request.getUrl()).addCategory(Intent.CATEGORY_BROWSABLE)); }
+                    catch (ActivityNotFoundException ignored) { message("Visit " + destination); }
+                    return true;
+                }
                 if ("mailto".equals(request.getUrl().getScheme()) && request.hasGesture() && request.isForMainFrame()) {
                     try { startActivity(new Intent(Intent.ACTION_SENDTO, request.getUrl())); }
                     catch (ActivityNotFoundException ignored) { message("No email app is available."); }

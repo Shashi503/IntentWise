@@ -134,6 +134,10 @@ export default function Account({ unavailable }: { unavailable: boolean }) {
           <button disabled={!canImport} onClick={() => copy(backup)}>Confirm import</button>
         </>}
       </section>
+      <div className="policy-links">
+        <a href="https://intent-wise-silk.vercel.app/privacy.html">Privacy policy</a>
+        <a href="https://intent-wise-silk.vercel.app/delete-account.html">Request account deletion</a>
+      </div>
       {message && <p role="status">{message}</p>}
       {account && <button className="signout" disabled={pending} onClick={authenticate}>Sign out</button>}
     </dialog>

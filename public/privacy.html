@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#182824">
+  <meta name="referrer" content="no-referrer">
+  <title>Privacy policy · IntentWise</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; background: #f6f7f4; color: #20342d; font: 1.03rem/1.62 system-ui, sans-serif; overflow-wrap: anywhere }
+    header { background: #182824; color: #f7faf5 }
+    header div, main { width: min(100% - 2.5rem, 44rem); margin: auto }
+    header div { display: flex; align-items: center; justify-content: space-between; gap: .8rem; flex-wrap: wrap; padding: 1rem 0 }
+    header a { color: inherit; font-size: .93rem; padding: .4rem 0 }
+    header .brand { font: bold 1.6rem Georgia, serif; text-decoration: none }
+    .brand span { color: #efc672; margin-right: .35rem }
+    main { padding: clamp(2rem, 6vw, 3.6rem) 0 4rem }
+    h1, h2 { font-family: Georgia, serif; line-height: 1.2; color: #182824 }
+    h1 { font-size: clamp(2.35rem, 7vw, 3.3rem); letter-spacing: -.03em; margin: 0 }
+    h2 { font-size: 1.55rem; margin: 2rem 0 .8rem }
+    p { margin: .7rem 0 }
+    a { color: #285d46; text-underline-offset: .18em }
+    a:focus-visible { outline: 3px solid #bc8327; outline-offset: 4px }
+    .date { color: #50655b; font-size: .93rem }
+    .intro { background: #e7eee6; border-left: .24rem solid #96712a; padding: 1rem 1.2rem; margin: 1.6rem 0 }
+    footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #cbd5cc }
+  </style>
+</head>
+<body>
+  <header><div>
+    <a class="brand" href="/"><span aria-hidden="true">✦</span>IntentWise</a>
+    <a href="/delete-account.html">Delete account</a>
+  </div></header>
+  <main>
+    <h1>Privacy policy</h1>
+    <p class="date">Updated <time datetime="2026-12-19">19 December 2026</time> · Web and Android</p>
+    <p class="intro">You can use IntentWise without an account. Your local journal stays in your browser or Android app. Sign in with Google to sync a separate journal, and choose whether to copy your existing entries into it.</p>
+
+    <h2>What you save</h2>
+    <p>IntentWise uses the text you enter, tasks, categories, time blocks, timestamps, durations, scores and reflections to show your timeline, board and insights. The app calculates insights on your device.</p>
+    <p>While signed in, IntentWise saves a copy on your device and syncs your account journal with Google’s Firebase Realtime Database. Changes made offline can sync when you reconnect. Record IDs and edit times help different devices combine changes.</p>
+    <p>Choosing <strong>Copy to my account</strong> adds missing local entries to your account. The original local journal remains available after sign-out. Anyone who can open that browser profile or app can see the local journal.</p>
+
+    <h2>Sign-in and hosting</h2>
+    <p>Google and Firebase Authentication handle sign-in. Your account information can include your email address, name, profile picture, Google identifier and Firebase user ID. IntentWise shows your email so you can check the account and uses the Firebase ID to locate your journal. Your browser or app stores sign-in information to keep you signed in. Google handles your password.</p>
+    <p>Vercel hosts the website. When you connect, Vercel and Google services may process technical information such as your IP address, request times and browser or device details to deliver and protect the service. These requests can occur even if you use only a local journal.</p>
+    <p>IntentWise uses encrypted connections for sign-in and sync. Database rules restrict app access to the journal for the signed-in Google account. IntentWise shows no ads and does not sell your personal data.</p>
+
+    <h2>Features you control</h2>
+    <p><strong>Dictation.</strong> Where available, tapping the microphone uses your browser’s speech recognition feature. With permission, the browser may send audio to its speech service for transcription. IntentWise saves the text you submit. It does not store an audio recording.</p>
+    <p><strong>Sharing.</strong> When you share or copy an entry, its text, score or duration can go to your clipboard or an app you choose. Recipients may keep their own copies.</p>
+    <p><strong>Backups.</strong> Use <strong>Export</strong> in the account menu to save a plain-text JSON file. Anyone with the file can read it. Keep it private. Importing a file into a signed-in account adds missing entries to the synced journal.</p>
+    <p><strong>Support.</strong> If you email us, we receive your email address and message through Gmail to answer your question or verify and handle your request. Please leave passwords, sign-in codes and private journal content out of emails.</p>
+
+    <h2>How long data stays</h2>
+    <p>Local entries stay until you remove them or the app or browser storage is cleared. Signing out after sync removes the account’s journal cache on that device. If sync is incomplete, a copy may remain so you can recover changes when you sign back in.</p>
+    <p>We keep your synced journal while your account is active. When you remove an entry, sync replaces its content with a record ID and timing information to prevent an older copy from restoring it. Related entries, such as a reflection that mentions a removed task, remain until you remove them.</p>
+    <p>You can <a href="/delete-account.html">request deletion of your IntentWise account and cloud journal</a>. Once we verify your request, we delete the account and journal, including the records of removed entries. You control any separate local journals, exported files and copies you have shared.</p>
+    <p>Support correspondence may remain in our mailbox after a request is resolved. Service providers retain technical logs and backup copies on their own schedules. Firebase says removal of authentication records from its active and backup systems can take up to 180 days after account deletion starts. See <a href="https://firebase.google.com/support/privacy/">Firebase’s data handling and retention details</a>, <a href="https://policies.google.com/privacy">Google’s privacy policy</a> and <a href="https://vercel.com/legal/privacy-policy">Vercel’s privacy policy</a>.</p>
+
+    <footer>For privacy questions or corrections, contact the IntentWise developer at <a href="mailto:reachintent@gmail.com">reachintent@gmail.com</a>.</footer>
+  </main>
+</body>
+</html>

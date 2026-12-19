@@ -2,15 +2,18 @@ plugins {
     id 'com.android.application' version '8.9.2'
 }
 
+// Keep the sideloaded preview on its own package and signing chain.
+def playRelease = providers.gradleProperty('playRelease').getOrElse('false').toBoolean()
+
 android {
     namespace 'io.github.shashi503.intentwise.preview'
-    compileSdk 35
+    compileSdk 36
     defaultConfig {
-        applicationId 'io.github.shashi503.intentwise.preview'
+        applicationId playRelease ? 'io.github.shashi503.intentwise' : 'io.github.shashi503.intentwise.preview'
         minSdk 26
-        targetSdk 35
-        versionCode 3
-        versionName '0.3'
+        targetSdk 36
+        versionCode playRelease ? 1 : 4
+        versionName playRelease ? '1.0.0' : '0.4'
     }
     sourceSets.main {
         manifest.srcFile '../AndroidManifest.xml'

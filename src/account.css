@@ -43,3 +43,11 @@
 }
 .account-dialog input[hidden] { display: none; }
 .journal-start { min-height: 100vh; display: grid; place-items: center; color: #314e41; font: 600 20px Georgia, serif; }
+.policy-links {
+  margin-top: 14px; display: flex; flex-wrap: wrap; column-gap: 18px;
+  border-top: 1px solid #dce4de; padding-top: 6px;
+}
+.policy-links a {
+  display: inline-flex; align-items: center; min-height: 42px; color: #315b47;
+  font-size: 13px; font-weight: 600; text-underline-offset: 3px;
+}

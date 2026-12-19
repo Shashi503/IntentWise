@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#182824">
+  <meta name="referrer" content="no-referrer">
+  <title>Delete your account · IntentWise</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; background: #f6f7f4; color: #20342d; font: 1.03rem/1.62 system-ui, sans-serif; overflow-wrap: anywhere }
+    header { background: #182824; color: #f7faf5 }
+    header div, main { width: min(100% - 2.5rem, 44rem); margin: auto }
+    header div { display: flex; align-items: center; justify-content: space-between; gap: .8rem; flex-wrap: wrap; padding: 1rem 0 }
+    header a { color: inherit; font-size: .93rem; padding: .4rem 0 }
+    header .brand { font: bold 1.6rem Georgia, serif; text-decoration: none }
+    .brand span { color: #efc672; margin-right: .35rem }
+    main { padding: clamp(2rem, 6vw, 3.6rem) 0 4rem }
+    h1, h2 { font-family: Georgia, serif; line-height: 1.2; color: #182824 }
+    h1 { font-size: clamp(2.35rem, 7vw, 3.3rem); letter-spacing: -.03em; margin: 0 }
+    h2 { font-size: 1.55rem; margin: 2rem 0 .8rem }
+    p { margin: .7rem 0 }
+    a { color: #285d46; text-underline-offset: .18em }
+    a:focus-visible { outline: 3px solid #bc8327; outline-offset: 4px }
+    .request { margin-top: 1.5rem; background: white; padding: 1.25rem; border: 1px solid #cbd5cc; border-radius: .8rem }
+    .request p:first-child { margin-top: 0 }
+    .request p:last-child { margin-bottom: 0; color: #50655b; font-size: .95rem }
+    .button { display: inline-block; padding: .8rem 1.1rem; margin: .4rem 0; background: #254d3f; color: white; text-decoration: none; font-weight: 650; border-radius: .55rem }
+    .button:hover { background: #182824 }
+    footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #cbd5cc }
+  </style>
+</head>
+<body>
+  <header><div>
+    <a class="brand" href="/"><span aria-hidden="true">✦</span>IntentWise</a>
+    <a href="/privacy.html">Privacy policy</a>
+  </div></header>
+  <main>
+    <h1>Delete your IntentWise account</h1>
+    <p>You can request permanent deletion by email, even if you’ve uninstalled the app. Your Google account stays active.</p>
+    <div class="request">
+      <p>Send an email from <strong>the Google address you used for IntentWise</strong> to <a href="mailto:reachintent@gmail.com">reachintent@gmail.com</a>. Use the subject <strong>Delete my IntentWise account</strong> and ask us to delete your account and synced journal.</p>
+      <a class="button" href="mailto:reachintent@gmail.com?subject=Delete%20my%20IntentWise%20account&amp;body=Please%20delete%20my%20IntentWise%20account%20and%20synced%20journal%20associated%20with%20this%20email%20address.">Open email draft</a>
+      <p>Check the sending address and press Send in your email app. Opening the draft alone does nothing to your account.</p>
+    </div>
+    <p>Please never send passwords, sign-in codes or journal files. If you’ve lost access to the linked email address, contact us at the same support address for help verifying ownership.</p>
+
+    <h2>What happens next</h2>
+    <p>We review requests manually and confirm ownership with you before deleting anything. After verification, we delete your IntentWise sign-in record from Firebase Authentication and the associated journal from Firebase Realtime Database. This includes synced tasks, categories, time blocks, scores, reflections and sync records. We’ll email you when we’ve completed these steps.</p>
+    <p>If you want a copy first, choose <strong>Export</strong> in the account menu before sending the request. Keep this plain-text file private. Signing out or uninstalling the app leaves the cloud account in place.</p>
+
+    <h2>What may remain</h2>
+    <p>We can’t remotely erase guest journals, cached data on your devices, saved backups or copies shared with other people. If you used IntentWise only while signed out, you have a local journal and can remove it yourself.</p>
+    <p>To remove local copies, close IntentWise and clear site data for <strong>intent-wise-silk.vercel.app</strong> in each browser you used. On Android, open <strong>Settings → Apps → IntentWise → Storage → Clear storage</strong>. Names vary by phone. This removes all local journals and unsynced edits in that app or browser profile. Delete exported files separately from their saved locations.</p>
+    <p>Request emails may remain in our support mailbox. Providers may retain technical logs and backup copies temporarily. The <a href="/privacy.html">IntentWise privacy policy</a> explains these retention practices.</p>
+    <footer>Questions? Write to <a href="mailto:reachintent@gmail.com">reachintent@gmail.com</a>.</footer>
+  </main>
+</body>
+</html>
